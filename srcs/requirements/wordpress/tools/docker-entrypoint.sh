@@ -7,11 +7,12 @@ WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password | tr -d '\r\n')
 WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password | tr -d '\r\n')
 
 # Target directory for WordPress site files
+mkdir -p /var/www/html
 cd /var/www/html
 
-# Wait for MariaDB to become reachable on port 3306
+# Wait for MariaDB to become reachable and authenticated on port 3306
 echo "Waiting for MariaDB database connection..."
-while ! mariadb-admin ping -h mariadb --silent; do
+while ! mariadb -h mariadb -u "${MYSQL_USER}" -p"${DB_PASSWORD}" "${MYSQL_DATABASE}" -e "SELECT 1;" >/dev/null 2>&1; do
     sleep 1
 done
 echo "MariaDB is up and accepting connections!"
@@ -52,6 +53,7 @@ fi
 
 # Ensure correct file permissions for NGINX/PHP-FPM
 chown -R www-data:www-data /var/www/html
+chmod -R 755 /var/www/html
 
 # Execute PHP-FPM in foreground as PID 1
 echo "Starting PHP-FPM daemon..."

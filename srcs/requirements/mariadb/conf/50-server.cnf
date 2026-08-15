@@ -10,3 +10,4 @@ lc-messages-dir         = /usr/share/mysql
 
 # Allow connections from any container on the Docker network
 bind-address            = 0.0.0.0
+skip-name-resolve
