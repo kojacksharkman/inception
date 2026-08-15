@@ -10,9 +10,11 @@ mkdir -p /run/mysqld
 chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
 # Initialize database directory if it hasn't been initialized yet
-if [ ! -d "/var/lib/mysql/mysql" ]; then
-    echo "Initializing MariaDB system tables..."
-    mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
+if [ ! -d "/var/lib/mysql/${MYSQL_DATABASE}" ]; then
+    if [ ! -d "/var/lib/mysql/mysql" ]; then
+        echo "Initializing MariaDB system tables..."
+        mariadb-install-db --user=mysql --datadir=/var/lib/mysql > /dev/null
+    fi
 
     echo "Configuring database users and permissions..."
     # Start temporary daemon to bootstrap database configuration
@@ -44,7 +46,7 @@ EOF
     if ! mariadb-admin shutdown -u root -p"${DB_ROOT_PASSWORD}"; then
         kill -s TERM "$pid"
     fi
-    wait "$pid"
+    wait "$pid" 2>/dev/null || true
     echo "MariaDB initial database setup complete."
 fi
 
