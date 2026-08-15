@@ -2,16 +2,16 @@
 set -e
 
 # Read sensitive passwords from Docker Secrets files
-DB_PASSWORD=$(cat /run/secrets/db_password)
-WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
-WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
+DB_PASSWORD=$(cat /run/secrets/db_password | tr -d '\r\n')
+WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password | tr -d '\r\n')
+WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password | tr -d '\r\n')
 
 # Target directory for WordPress site files
 cd /var/www/html
 
 # Wait for MariaDB to become reachable on port 3306
 echo "Waiting for MariaDB database connection..."
-while ! mysqladmin ping -h mariadb -u "${MYSQL_USER}" -p"${DB_PASSWORD}" --silent; do
+while ! mariadb-admin ping -h mariadb --silent; do
     sleep 1
 done
 echo "MariaDB is up and accepting connections!"

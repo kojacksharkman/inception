@@ -2,8 +2,8 @@
 set -e
 
 # Read sensitive passwords from Docker Secrets files
-DB_PASSWORD=$(cat /run/secrets/db_password)
-DB_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
+DB_PASSWORD=$(cat /run/secrets/db_password | tr -d '\r\n')
+DB_ROOT_PASSWORD=$(cat /run/secrets/db_root_password | tr -d '\r\n')
 
 # Ensure mysql directory exists and has correct ownership
 mkdir -p /run/mysqld
