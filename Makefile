@@ -5,6 +5,7 @@ all: prepare build up
 prepare:
 	@mkdir -p /home/hoel-mos/data/wordpress
 	@mkdir -p /home/hoel-mos/data/mariadb
+	
 
 build: prepare
 	docker compose -f srcs/docker-compose.yml build

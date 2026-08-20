@@ -12,7 +12,7 @@ cd /var/www/html
 
 # Wait for MariaDB to become reachable and authenticated on port 3306
 echo "Waiting for MariaDB database connection..."
-while ! mariadb -h mariadb -u "${MYSQL_USER}" -p"${DB_PASSWORD}" "${MYSQL_DATABASE}" -e "SELECT 1;" >/dev/null 2>&1; do
+until mariadb -h mariadb -u "${MYSQL_USER}" -p"${DB_PASSWORD}" "${MYSQL_DATABASE}" -e "SELECT 1;" >/dev/null 2>&1; do
     sleep 1
 done
 echo "MariaDB is up and accepting connections!"

@@ -12,7 +12,7 @@ services:
     networks:
       - inception_network
     restart: always
-
+  
   wordpress:
     build: requirements/wordpress
     image: wordpress:inception
@@ -37,10 +37,22 @@ services:
     env_file: .env
     depends_on:
       - wordpress
+      - adminer
     ports:
       - "443:443"
     volumes:
       - wordpress_data:/var/www/html
+    networks:
+      - inception_network
+    restart: always
+
+  adminer:
+    build: requirements/Bonus/adminer
+    image: adminer:inception
+    container_name: adminer
+    env_file: .env
+    depends_on:
+      - mariadb
     networks:
       - inception_network
     restart: always
