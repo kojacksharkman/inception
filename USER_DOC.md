@@ -39,7 +39,7 @@ or:
 docker compose -f srcs/docker-compose.yml down
 ```
 
-> Data (your posts, users, uploaded files, database content) is stored in persistent volumes and survives stopping/restarting the stack. It is only erased if you explicitly remove the volumes (see the Developer Documentation).
+> Data (your posts, users, uploaded files, database content) is stored in persistent volumes and survives stopping/restarting the stack. Host files also survive removal of Docker volume definitions.
 
 ---
 

@@ -74,7 +74,7 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/hoel-mos/data/mariadb
+      device: ${DATA_DIR:-${HOME}/data}/mariadb
 
   wordpress_data:
     name: wordpress_data
@@ -82,7 +82,7 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/hoel-mos/data/wordpress
+      device: ${DATA_DIR:-${HOME}/data}/wordpress
 
 networks:
   inception_network:

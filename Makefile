@@ -1,11 +1,9 @@
-NAME = inception
+export DATA_DIR ?= $(HOME)/data
 
-all: prepare build up
+all: up
 
 prepare:
-	@mkdir -p /home/hoel-mos/data/wordpress
-	@mkdir -p /home/hoel-mos/data/mariadb
-	
+	@mkdir -p "$(DATA_DIR)/wordpress" "$(DATA_DIR)/mariadb"
 
 build: prepare
 	docker compose -f srcs/docker-compose.yml build
@@ -17,11 +15,12 @@ down:
 	docker compose -f srcs/docker-compose.yml down
 
 clean:
-	docker compose -f srcs/docker-compose.yml down --volumes --rmi all
+	docker compose -f srcs/docker-compose.yml down --rmi all
 
 fclean: clean
-	sudo rm -rf /home/hoel-mos/data/wordpress /home/hoel-mos/data/mariadb
+	docker compose -f srcs/docker-compose.yml down --volumes
 
-re: fclean all
+re: fclean
+	$(MAKE) up
 
 .PHONY: all prepare build up down clean fclean re

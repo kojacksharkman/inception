@@ -83,7 +83,7 @@ Each file contains a single line with the plaintext password.
 | `make` / `make up` | Builds images (if needed) and starts all 4 containers (`mariadb`, `wordpress`, `nginx`, `adminer`), detached |
 | `make down` | Stops and removes containers + network, **keeps persistent volumes** |
 | `make clean` | `down` + removes built images |
-| `make fclean` | `clean` + removes volumes (destructive — wipes all data) |
+| `make fclean` | `clean` + removes volume definitions but retains host files |
 | `make re` | `fclean` followed by `make up` — full rebuild from scratch |
 
 ```bash
@@ -136,6 +136,8 @@ docker network inspect inception_network   # confirm services can resolve each o
 ## 4. Where project data is stored and how it persists
 
 ### 4.1 Named volumes
+
+The volumes bind to the wordpress and mariadb directories inside DATA_DIR (default $HOME/data). Run make prepare before using Compose directly.
 
 | Volume | Mounted at | Contains |
 |---|---|---|
